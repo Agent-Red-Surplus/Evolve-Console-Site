@@ -1,0 +1,58 @@
+name: Deploy Evolve Console Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "js/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Prepare site and Firebase web config
+        env:
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+          FIREBASE_WEB_APP_ID: ${{ secrets.FIREBASE_WEB_APP_ID }}
+        run: |
+          test -n "$FIREBASE_WEB_API_KEY" || (echo "Missing FIREBASE_WEB_API_KEY repository secret" && exit 1)
+          test -n "$FIREBASE_WEB_APP_ID" || (echo "Missing FIREBASE_WEB_APP_ID repository secret" && exit 1)
+          mkdir -p site/js
+          cp index.html site/index.html
+          cp js/*.js site/js/
+          node <<'NODE'
+          const fs = require('fs');
+          const config = {
+            apiKey: process.env.FIREBASE_WEB_API_KEY,
+            authDomain: "evolve-console-d6d9e.firebaseapp.com",
+            projectId: "evolve-console-d6d9e",
+            appId: process.env.FIREBASE_WEB_APP_ID
+          };
+          fs.writeFileSync("site/js/firebase-config.js",
+            "window.EVOLVE_FIREBASE_CONFIG = " + JSON.stringify(config, null, 2) + String.fromCharCode(59, 10));
+          NODE
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
