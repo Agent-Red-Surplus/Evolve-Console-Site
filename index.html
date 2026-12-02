@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10151d">
+<title>Evolve Console</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1017;--panel:#121d29;--panel2:#172637;--line:#293b4f;--text:#e9f0f7;--muted:#9aacc0;--accent:#73dfb9;--blue:#8dbdff;--warn:#f0c875}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#1b3446 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.shell{max-width:1250px;margin:auto;padding:26px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;min-width:0;margin:0 0 28px;padding:14px 16px;background:linear-gradient(115deg,rgba(23,38,55,.96),rgba(18,29,41,.94));border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{flex:0 0 43px;width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#73dfb9,#639fe9);display:grid;place-items:center;color:#09221b;font-weight:900;font-size:21px}.brand h1{font-size:20px;line-height:1.2;margin:0;letter-spacing:-.3px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.35}.pill{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;max-width:100%;border:1px solid #315e50;color:var(--accent);background:#142b27;border-radius:30px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.5px;white-space:nowrap}.hero h2{font-size:28px;margin:0 0 4px}.hero p{color:var(--muted);margin:0;max-width:760px}.notice{background:#202c39;border:1px solid #34485d;border-radius:12px;padding:13px 15px;color:#c4d2df;font-size:13px;margin:20px 0}.notice strong{color:var(--text)}.section{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 12px}.section h3{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.import-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{display:inline-block;border:1px solid #3b5268;background:#1b2c3d;color:var(--text);padding:9px 13px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer}.btn.primary{background:#b5f1d9;border-color:#b5f1d9;color:#09251e;font-weight:800}.btn:hover{filter:brightness(1.1)}input[type=file]{display:none}textarea{width:100%;min-height:112px;resize:vertical;background:#0c1520;border:1px solid #34485d;border-radius:9px;padding:11px;color:var(--text);font:12px/1.5 ui-monospace,monospace}code{color:#b6d5ff}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}.metric-value{font-size:23px;font-weight:800;overflow-wrap:anywhere;margin:5px 0}.metric-sub{margin-top:2px}.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.table-scroll{overflow:auto;max-height:420px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0;background:var(--panel)}td:nth-child(n+2){font-variant-numeric:tabular-nums}.status{color:var(--accent);font-size:12px;margin-top:10px;min-height:18px}.subheading{font-size:14px;margin:0 0 12px}.empty{padding:18px 0}.hidden{display:none!important}footer{color:#718398;font-size:12px;text-align:center;margin-top:28px}@media(max-width:850px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.data-grid,.import-grid{grid-template-columns:1fr}}@media(max-width:520px){.shell{padding:16px 12px 36px}.top{align-items:flex-start;flex-wrap:wrap;gap:12px;padding:13px;border-radius:14px;margin-bottom:22px}.brand{width:100%;gap:10px}.logo{flex-basis:39px;width:39px;height:39px;border-radius:11px;font-size:19px}.brand h1{font-size:18px}.brand p{font-size:11px}.pill{margin-left:49px;padding:6px 10px;font-size:10px}.hero h2{font-size:23px}.panel{padding:14px}.metric-grid{gap:8px}.metric-card{padding:12px}.metric-value{font-size:20px}}
+
+.analytics-tabs{display:flex;gap:3px;overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x;border-bottom:1px solid var(--line);margin:22px 0 16px;padding:0 2px;scrollbar-width:thin}
+.analytics-tab{flex:0 0 auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:1px solid transparent;border-bottom:3px solid transparent;background:transparent;color:var(--muted);padding:11px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap}
+.analytics-tab:hover{color:var(--text);background:#172330}
+.analytics-tab.active{color:var(--accent);background:var(--panel);border-color:var(--line);border-bottom-color:var(--accent)}
+.analytics-pane{display:none;min-width:0}
+.analytics-pane.active{display:block}
+.analytics-pane[hidden]{display:none!important}
+.analytics-pane .section{margin-top:20px}
+.analytics-note{border:1px solid var(--line);background:#101a25;border-radius:10px;padding:12px 14px;color:var(--muted);font-size:12px;margin:0 0 14px}
+.analytics-note strong{color:var(--text)}
+
+</style>
+</head>
+<body><main class="shell">
+<header class="top"><div class="brand"><div class="logo">E</div><div><h1>Evolve Console</h1><p>Live telemetry from your Evolve Idle game</p></div></div><div class="pill" id="mode">CONNECTING</div></header>
+<section class="hero"><h2>Live game analytics</h2><p>Open this console using the <strong>[Analytics]</strong> control in your Evolve game. Stats stream directly from the running game; no repeated save exports or uploads are needed.</p></section>
+<div class="notice" id="demo-banner"><strong id="connection-heading">Waiting for Evolve…</strong> Your game uploads its latest state to your account cloud key while it is running. The console automatically loads the most recent snapshot when you sign in, even from another device. Manual import remains available as a fallback.</div>
+<section class="section"><h3>Account sign-in</h3><span class="muted">Sign in to access your saved game</span></section>
+<section class="panel" id="account-panel">
+ <p class="muted" id="auth-description">Create an account or sign in. Your account will have one permanent cloud key.</p>
+ <div id="auth-form">
+  <label class="muted" for="auth-username">Username (for new accounts)</label>
+  <input id="auth-username" autocomplete="nickname" placeholder="Display username" style="width:100%;margin:6px 0 12px;background:#0c1520;border:1px solid #34485d;border-radius:9px;padding:11px;color:var(--text);font:inherit">
+  <label class="muted" for="auth-email">Email</label>
+  <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" style="width:100%;margin:6px 0 12px;background:#0c1520;border:1px solid #34485d;border-radius:9px;padding:11px;color:var(--text);font:inherit">
+  <label class="muted" for="auth-password">Password</label>
+  <input id="auth-password" type="password" autocomplete="current-password" placeholder="Password" style="width:100%;margin:6px 0 12px;background:#0c1520;border:1px solid #34485d;border-radius:9px;padding:11px;color:var(--text);font:inherit">
+  <div class="actions">
+   <button class="btn primary" id="auth-signin">Sign in</button>
+   <button class="btn" id="auth-signup">Create account</button>
+   <button class="btn" id="auth-reset">Reset password</button>
+   <button class="btn" id="auth-google">Continue with Google</button>
+  </div>
+ </div>
+ <div id="auth-signed-in" hidden><strong id="auth-user-label"></strong><div class="actions"><button class="btn" id="auth-signout">Sign out</button></div></div>
+ <p class="status" id="auth-status" aria-live="polite">Authentication setup is pending.</p>
+</section>
+<section class="section"><h3>Game cloud link</h3><span class="muted">One key · automatic cloud snapshots</span></section>
+<section class="panel" id="game-settings" hidden>
+ <p class="muted">This permanent key belongs to your account. Copy it, open Evolve on your computer, click <strong>[Attach Cloud Key]</strong> in the in-game menu, and paste it. The game stores the key in that browser and uploads stats while it is running. You cannot generate a second key.</p>
+ <label class="muted" for="game-key-value">Your account's cloud key</label>
+ <div id="game-key-value" style="font:700 16px ui-monospace,monospace;overflow-wrap:anywhere;margin:8px 0 12px">Sign in to create your one cloud key</div>
+ <div class="actions"><button class="btn primary" id="game-key-copy" disabled>Copy cloud key</button><button class="btn" id="game-key-recover" disabled>Recover key from account</button></div>
+ <p class="status" id="game-settings-status" aria-live="polite">Sign in to view your cloud key.</p>
+</section>
+
+<section class="section"><h3>Manual import fallback</h3><span class="muted">Only needed if live connection is unavailable</span></section>
+<div class="import-grid">
+ <div class="panel"><h4 class="subheading">Upload export file</h4><p class="muted">Choose a .txt or .json file containing the complete Evolve export.</p><label class="btn primary" for="save-file">Choose save file</label><input id="save-file" type="file" accept=".txt,.json,text/plain,application/json"><div class="status" id="import-status" aria-live="polite">No save imported.</div></div>
+ <div class="panel"><h4 class="subheading">Paste export text</h4><textarea id="save-text" spellcheck="false" placeholder="Paste the complete compressed Evolve export here..."></textarea><div class="actions"><button class="btn primary" id="decode-button">Decode save</button><button class="btn" id="reset-button">Clear / reset</button></div></div>
+</div>
+<section id="save-results" hidden>
+ <nav class="analytics-tabs" role="tablist" aria-label="Evolve game sections">
+  <button type="button" class="analytics-tab active" id="analytics-tab-overview" role="tab" aria-selected="true" aria-controls="analytics-pane-overview" data-analytics-tab="overview" onclick="window.switchAnalyticsTab('overview')">Overview</button>
+  <button type="button" class="analytics-tab" id="analytics-tab-resources" role="tab" aria-selected="false" aria-controls="analytics-pane-resources" data-analytics-tab="resources" onclick="window.switchAnalyticsTab('resources')">Resources</button>
+  <button type="button" class="analytics-tab" id="analytics-tab-prestige" role="tab" aria-selected="false" aria-controls="analytics-pane-prestige" data-analytics-tab="prestige" onclick="window.switchAnalyticsTab('prestige')">Prestige</button>
+  <button type="button" class="analytics-tab" id="analytics-tab-hell" role="tab" aria-selected="false" aria-controls="analytics-pane-hell" data-analytics-tab="hell" onclick="window.switchAnalyticsTab('hell')">Hell</button>
+  <button type="button" class="analytics-tab" id="analytics-tab-buildings" role="tab" aria-selected="false" aria-controls="analytics-pane-buildings" data-analytics-tab="buildings" onclick="window.switchAnalyticsTab('buildings')">Buildings</button>
+  <button type="button" class="analytics-tab" id="analytics-tab-tech" role="tab" aria-selected="false" aria-controls="analytics-pane-tech" data-analytics-tab="tech" onclick="window.switchAnalyticsTab('tech')">Technologies</button>
+  <button type="button" class="analytics-tab" id="analytics-tab-stats" role="tab" aria-selected="false" aria-controls="analytics-pane-stats" data-analytics-tab="stats" onclick="window.switchAnalyticsTab('stats')">Statistics</button>
+  <button type="button" class="analytics-tab" id="analytics-tab-save" role="tab" aria-selected="false" aria-controls="analytics-pane-save" data-analytics-tab="save" onclick="window.switchAnalyticsTab('save')">Save data</button>
+ </nav>
+
+ <section class="analytics-pane active" id="analytics-pane-overview" role="tabpanel" aria-labelledby="analytics-tab-overview" data-analytics-pane="overview">
+  <div class="section"><h3>Game overview</h3><span class="muted" id="save-title"></span></div>
+  <div class="metric-grid" id="save-meta"></div>
+  <div class="analytics-note" style="margin-top:14px"><strong>Live state:</strong> Values are read from Evolve's current game state. Resource capacity is not treated as owned stock; net rate includes production minus consumption.</div>
+ </section>
+
+ <section class="analytics-pane" id="analytics-pane-resources" role="tabpanel" aria-labelledby="analytics-tab-resources" data-analytics-pane="resources" hidden>
+  <div class="section"><h3>Resources</h3><span class="muted">Every resource entry in the current game state</span></div>
+  <div class="analytics-note"><strong>Net change / second</strong> is the rate Evolve displays beside a resource: positive means the amount is rising; negative means it is being consumed. A negative maximum means Evolve does not use a normal storage cap for that resource.</div>
+  <div class="panel" id="resource-summary"></div>
+ </section>
+
+ <section class="analytics-pane" id="analytics-pane-prestige" role="tabpanel" aria-labelledby="analytics-tab-prestige" data-analytics-pane="prestige" hidden>
+  <div class="section"><h3>Prestige currencies</h3><span class="muted">Separate from ordinary resource stockpiles</span></div>
+  <div class="panel" id="prestige-summary"></div>
+ </section>
+
+ <section class="analytics-pane" id="analytics-pane-hell" role="tabpanel" aria-labelledby="analytics-tab-hell" data-analytics-pane="hell" hidden>
+  <div class="section"><h3>Hell conditions & observations</h3><span class="muted">Game values, not guessed labels</span></div>
+  <div class="analytics-note"><strong>Soul Gem estimate:</strong> calculated from Evolve's recorded Hell observation gem totals and observed game-days (5 seconds per game-day). It is a stochastic average, not a guaranteed drop rate. Reset the in-game Hell observation period after changing your setup for a more useful current estimate.</div>
+  <div class="panel" id="hell-summary"></div>
+  <div class="section"><h3>Hell research</h3><span class="muted">Exact Hell-prefixed technology keys</span></div>
+  <div class="panel" id="hell-tech-summary"></div>
+  <div class="section"><h3>Portal / Hell structures</h3><span class="muted">Recorded structure counts and activation</span></div>
+  <div class="panel" id="hell-structures-summary"></div>
+ </section>
+
+ <section class="analytics-pane" id="analytics-pane-buildings" role="tabpanel" aria-labelledby="analytics-tab-buildings" data-analytics-pane="buildings" hidden>
+  <div class="section"><h3>Buildings & structures</h3><span class="muted">Sector and exact saved building path</span></div>
+  <div class="panel" id="building-summary"></div>
+ </section>
+
+ <section class="analytics-pane" id="analytics-pane-tech" role="tabpanel" aria-labelledby="analytics-tab-tech" data-analytics-pane="tech" hidden>
+  <div class="section"><h3>Technologies</h3><span class="muted">Exact technology key and saved level</span></div>
+  <div class="panel" id="tech-summary"></div>
+  <div class="section"><h3>Game progression</h3><span class="muted">Race, evolution, genes, prestige, and other progression fields</span></div>
+  <div class="panel" id="progress-summary"></div>
+ </section>
+
+ <section class="analytics-pane" id="analytics-pane-stats" role="tabpanel" aria-labelledby="analytics-tab-stats" data-analytics-pane="stats" hidden>
+  <div class="section"><h3>Game statistics</h3><span class="muted">Exact statistic paths and recorded values</span></div>
+  <div class="panel" id="stats-summary"></div>
+ </section>
+
+ <section class="analytics-pane" id="analytics-pane-save" role="tabpanel" aria-labelledby="analytics-tab-save" data-analytics-pane="save" hidden>
+  <div class="section"><h3>Complete game-state explorer</h3><span class="muted" id="all-data-count">All saved fields</span></div>
+  <div class="panel"><p class="muted">Search every field received from Evolve, including settings, nested systems, history, and fields not yet mapped into the main tabs.</p><input id="data-filter" type="search" placeholder="Search exact field name or value" style="width:100%;background:#0c1520;border:1px solid #34485d;border-radius:9px;padding:11px;color:var(--text);font:inherit;margin-bottom:12px"><div id="all-data-summary"></div></div>
+  <div class="actions"><button class="btn" id="download-json">Download decoded JSON</button><button class="btn" id="reset-button-bottom" onclick="document.getElementById('reset-button').click()">Remove imported save</button></div>
+ </section>
+ <p class="muted" id="save-status"></p>
+</section>
+
+<footer>Independent project · Evolve save data stays in this browser · No game account or credentials required</footer>
+</main>
+<script src="./js/lz-string.min.js" onerror="document.getElementById('save-status').textContent='Save decoder failed to load (LZString).'"></script><script src="./js/analytics.js?v=20261202-originfix1" onerror="document.getElementById('save-status').textContent='Analytics script failed to load.'"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" onerror="document.getElementById('auth-status').textContent='Firebase SDK failed to load. Check whether the browser or network blocks gstatic.com.'"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" onerror="document.getElementById('auth-status').textContent='Firebase Authentication SDK failed to load.'"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" onerror="document.getElementById('auth-status').textContent='Firebase Firestore SDK failed to load.'"></script>
+<script src="./js/firebase-config.js?v=20261202-originfix1" onerror="document.getElementById('auth-status').textContent='Firebase web configuration file failed to load from GitHub Pages.'"></script>
+<script src="./js/auth.js?v=20261202-originfix1" onerror="document.getElementById('auth-status').textContent='Authentication script failed to load from GitHub Pages.'"></script>
+
+</body></html>
